@@ -66,14 +66,17 @@ public class OrderingApp {
                         continue;
                     }
 
-                    // Ask how many
-                    System.out.print("Quantity: ");
-                    int qty;
-                    try {
-                        qty = Integer.parseInt(sc.nextLine());
-                    } catch (NumberFormatException e) {
-                        System.out.println("Please type a number.");
-                        continue;
+                    // Ask how many. Keep asking until the user types a real number.
+                    int qty = 0;
+                    boolean validQty = false;
+                    while (!validQty) {
+                        System.out.print("Quantity: ");
+                        try {
+                            qty = Integer.parseInt(sc.nextLine().trim());
+                            validQty = true;   // it was a number, so stop asking
+                        } catch (NumberFormatException e) {
+                            System.out.println("Please type a number.");
+                        }
                     }
 
                     // Count what was already added + the new amount, and compare to stock
